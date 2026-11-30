@@ -6,12 +6,15 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:45:19 by jelau             #+#    #+#             */
-/*   Updated: 2026/11/24 14:45:19 by jelau            ###   ########.fr       */
+/*   Updated: 2026/11/30 18:27:33 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+/*
+Return 0 (NULL/False) if c is not in s
+*/
 char	*ft_strchr(const char *s, int c)
 {
 	int	i;
