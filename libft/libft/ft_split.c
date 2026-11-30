@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:31:29 by jelau             #+#    #+#             */
-/*   Updated: 2026/11/27 20:52:40 by jelau            ###   ########.fr       */
+/*   Updated: 2026/11/30 16:00:57 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,35 @@ static int	count_substring(char const *str, char c)
 {
 	int	i;
 	int	count;
-	int	inside_word;
 
 	i = 0;
 	count = 0;
-	inside_word = 0;
 	while (str[i] != '\0')
 	{
-		if (str[i] == c)
-			inside_word = 0;
-		else if (inside_word == 0)
+		if (str[i] != c)
 		{
 			count++;
-			inside_word = 1;
+			while (str[i] != '\0' && str[i] != c)
+				i++;
 		}
-		i++;
+		else
+			i++;
 	}
 	return (count);
+}
+
+static char	**free_all(char **array, int index)
+{
+	int	i;
+
+	i = 0;
+	while (i < index)
+	{
+		free(array[i]);
+		i++;
+	}
+	free(array);
+	return (NULL);
 }
 
 char	**ft_split(char const *str, char c)
@@ -42,7 +54,7 @@ char	**ft_split(char const *str, char c)
 	int		old_i;
 	int		index;
 
-	array = malloc(sizeof(char *) * (count_substring(str, c) + 1));
+	array = ft_calloc((count_substring(str, c) + 1), sizeof(char *));
 	if (!array)
 		return (NULL);
 	i = 0;
@@ -57,9 +69,9 @@ char	**ft_split(char const *str, char c)
 		while (str[i] != '\0' && str[i] != c)
 			i++;
 		array[index] = ft_substr(str, old_i, i - old_i);
-		if (!array[index++])
-			return (NULL);
+		if (!array[index])
+			return (free_all(array, index));
+		index++;
 	}
-	array[index] = NULL;
 	return (array);
 }
