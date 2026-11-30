@@ -10,7 +10,7 @@ Libft is a library for 42 Cadette Milestone 1 written in C. The goal is to write
 
 ### Compilation
 
-Clone the repository, then run `make` to run the Makefile at its root to create `libft.a`, the library.
+Clone the repository, then run `make` to run the Makefile at the root of the repository to create `libft.a`, the library.
 
 ```sh
 git clone <repository_url> libft
@@ -18,13 +18,21 @@ cd libft
 make
 ```
 
-After making the library `libft.a`, you can run `make clean` to remove the generated object files, `make fclean` to remove both the object files and the library. Alternatively, you may run `make re` to do a full clean and rebuild.
+Additionally we can run the following to clean out files created in the process.
+```sh
+make clean 	# To remove generated object files
+
+make fclean	# To remove both the object files and the library
+
+make re 	# To remove both the object files and the library followed by a rebuild (make all)
+```
+
 
 ### Usage
 
-Drop the generated `libft.a` file into your working directory, then you can include it in your program. 
+Drop the generated `libft.a` file into your working directory, then you can include it in your program.
 
-Suppose we have a main.c` file containing our example:
+Usage example of `main.c` in the same directory as `libft.a`.
 
 ```c
 #include "libft.h"
@@ -40,14 +48,18 @@ int	main(void)
 }
 ```
 
-We can then compile our `main.c` and link it against the library (run from the repository root):
+We can then compile our `main.c` and link it against the library (run from the repository root).
 
 ```sh
 cc -Wall -Wextra -Werror main.c libft.a -o program.out
 ./program.out
 ```
 
-If all is done correctly, you should get the output `Hello world!' in your terminal.
+If all is done correctly, you should get following output in the terminal.
+
+```sh
+Hello world!
+```
 
 ## Library Description
 
@@ -59,9 +71,9 @@ If all is done correctly, you should get the output `Hello world!' in your termi
 | `ft_isdigit` | Checks for a decimal digit |
 | `ft_isalnum` | Checks for a letter or digit |
 | `ft_isascii` | Checks for an ASCII value |
-| `ft_isprint` | Checks for a printable character, including space |
-| `ft_toupper` | Converts a lowercase letter to uppercase |
-| `ft_tolower` | Converts an uppercase letter to lowercase |
+| `ft_isprint` | Checks for a printable character |
+| `ft_toupper` | Converts a lowercase character to uppercase |
+| `ft_tolower` | Converts an uppercase character to lowercase |
 
 ### String functions
 
@@ -74,14 +86,14 @@ If all is done correctly, you should get the output `Hello world!' in your termi
 | `ft_strrchr` | Finds the last occurrence of a character |
 | `ft_strncmp` | Compares up to n characters of two strings |
 | `ft_strnstr` | Finds a substring within the first len characters |
-| `ft_atoi` | Converts a string to an int |
-| `ft_striteri` | Applies a function to each character of a string, in place |
+| `ft_atoi` | Converts a string of number to an int |
+| `ft_striteri` | Applies a function to each character of a string |
 
 ### Memory functions
 
 | Function | Description |
 |---|---|
-| `ft_memset` | Fills memory with a byte value |
+| `ft_memset` | Fills memory with an int value |
 | `ft_bzero` | Fills memory with zeros |
 | `ft_memcpy` | Copies memory between non-overlapping areas |
 | `ft_memmove` | Copies memory safely when areas may overlap |
@@ -92,16 +104,16 @@ If all is done correctly, you should get the output `Hello world!' in your termi
 
 | Function | Description |
 |---|---|
-| `ft_calloc` | Allocates zero-initialized memory for an array |
+| `ft_calloc` | Allocates memory for an array and zero-initialize |
 | `ft_strdup` | Duplicates a string |
 | `ft_substr` | Extracts a substring from a string |
-| `ft_strjoin` | Join two strings into a new one |
+| `ft_strjoin` | Join two strings into a new string |
 | `ft_strtrim` | Removes the characters in a set from both ends of a string |
 | `ft_split` | Splits a string by a delimiter into a NULL-terminated array |
 | `ft_itoa` | Converts an int to a string |
-| `ft_strmapi` | Builds a new string by applying a function to each character |
+| `ft_strmapi` | Create a new string and apply a function to each character |
 
-### Output
+### Output functions
 
 | Function | Description |
 |---|---|
@@ -110,21 +122,22 @@ If all is done correctly, you should get the output `Hello world!' in your termi
 | `ft_putendl_fd` | Writes a string followed by a newline to a file descriptor |
 | `ft_putnbr_fd` | Writes an integer to a file descriptor |
 
-### Linked lists
+### Linked lists functions
 
 | Function | Description |
 |---|---|
 | `ft_lstnew` | Creates a new node |
-| `ft_lstadd_front` | Adds a node at the beginning of a list |
-| `ft_lstsize` | Counts the nodes in a list |
-| `ft_lstlast` | Returns the last node of a list |
-| `ft_lstadd_back` | Adds a node at the end of a list |
-| `ft_lstdelone` | Deletes and free one node of a list|
-| `ft_lstclear` | Deletes and free a node and all its successors |
-| `ft_lstiter` | Applies a function to the content of each node |
-| `ft_lstmap` | Creates a new list and apply a function to each node's content |
+| `ft_lstadd_front` | Adds a node at the beginning of a linked list |
+| `ft_lstsize` | Get the number of nodes in a linked list |
+| `ft_lstlast` | Returns the last node of a linked list |
+| `ft_lstadd_back` | Adds a node at the end of a linked list |
+| `ft_lstdelone` | Deletes and free one node of a linked list |
+| `ft_lstclear` | Deletes and free a node and all its successors of a linked list |
+| `ft_lstiter` | Applies a function to the content of each node of a linked list |
+| `ft_lstmap` | Creates a new linked list and apply a function to each node's content |
 
 ## Resources
 
-- Ubuntu Linux manual
+- Ubuntu Linux manual. `man <function-name>`
 - [Makefile Tutorial](https://makefiletutorial.com/)
+- [Stack overflow on checking memory leak](https://stackoverflow.com/questions/46575977/how-to-find-reason-of-memory-leak-with-leak-sanitizer). `cc *.c -lbsd -fsanitize=address,undefined` to compile to print details if there is memory leak when running the program.

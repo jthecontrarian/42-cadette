@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:31:29 by jelau             #+#    #+#             */
-/*   Updated: 2026/11/30 16:00:57 by jelau            ###   ########.fr       */
+/*   Updated: 2026/11/30 17:39:29 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,12 @@ static char	**free_all(char **array, int index)
 	return (NULL);
 }
 
+/*
+In the 1st while loop we will:
+	1) Skip the front delimiters first
+	2) Check and return early if the string is empty
+	3) go through the main loop (only happens if there is at least 1 substring)
+*/
 char	**ft_split(char const *str, char c)
 {
 	char	**array;
