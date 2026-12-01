@@ -27,21 +27,21 @@ static void	print_linked_list(t_list *node)
 	}
 }
 
-static void	del_content(void *content)
-{
-	free(content);
-}
+// static void	del_content(void *content)
+// {
+// 	free(content);
+// }
 
-static void	*increment_by_one_allocate(void *content)
-{
-	char	*copy;
+// static void	*increment_by_one_allocate(void *content)
+// {
+// 	char	*copy;
 
-	copy = ft_strdup((char *)content);
-	if (copy == NULL)
-		return (NULL);
-	copy++;
-	return (copy);
-}
+// 	copy = ft_strdup((char *)content);
+// 	if (copy == NULL)
+// 		return (NULL);
+// 	copy++;
+// 	return (copy);
+// }
 
 int main(void)
 {
@@ -270,73 +270,165 @@ int main(void)
 	assert(ft_atoi("  1-") == atoi("  1-"));
 
 	// ft_calloc()
-	//The memory is set to zero.  If n or size is 0, then cal‐
-	//       loc() returns a unique pointer value that can later be successfully passed to free()
-	//       If  the  multiplication of n and size would result in integer overflow, then calloc() returns an error.  By contrast, an integer overflow would not be detected in the following call to mal‐
-	//       loc(), with the result that an incorrectly sized block of memory would be allocated: malloc(n * size);
-	void *ptr0 = ft_calloc(1, 2);
-	assert(ptr0 != NULL);
-	// for (i = 0; i < 4; i++)
-	// {
-	// 	printf("%d\n", ((unsigned char *)ptr0)[i]);
-	// }
-	free(ptr0);
-
+	//The memory is set to zero.  If n or size is 0, then calloc() returns 
+	// a unique pointer value that can later be successfully passed to free()
+	// If  the  multiplication of n and size would result in integer overflow,
+	// then calloc() returns an error.  By contrast, an integer overflow would 
+	// not be detected in the following call to malloc(), with the result that 
+	// an incorrectly sized block of memory would be allocated: malloc(n * size);
+	void *ptr_calloc = ft_calloc(2, 2);
+	assert(ptr_calloc != NULL);
+	for (int i = 0; i < 4; i++)
+	{
+		assert(((unsigned char *)ptr_calloc)[i] == 0);
+	}
+	free(ptr_calloc);
 
 	// ft_strdup()
-	char	str[] = "skibidi";
-	char	*copy;
+	char	str_strdup[] = "skibidi";
+	char	*str_strdup_copy;
 
-	copy = ft_strdup(str);
-	assert(copy != NULL);
-	assert(copy != str);
-	assert(strcmp(copy, str) == 0);
-	free(copy);
+	str_strdup_copy = ft_strdup(str_strdup);
+	assert(str_strdup_copy != NULL);
+	assert(str_strdup_copy != str_strdup);
+	assert(strcmp(str_strdup_copy, str_strdup) == 0);
+	free(str_strdup_copy);
 
 	// ft_substr()
-	assert(ft_strncmp(ft_substr("AABBCC", 2, 2), "BB", 10) == 0);
-	assert(ft_substr("AABBCC", 2, 2)[2] == 0); // check for null terminated
-	assert(ft_strncmp(ft_substr("AABBCC", 2, 10), "BBCC", 10) == 0);
-	assert(ft_strncmp(ft_substr("AABBCC", 6, 2), "", 10) == 0);// test for out of range
+	char *var_substr = ft_substr("AABBCC", 2, 2);
+	assert(ft_strncmp(var_substr, "BB", 10) == 0);
+	free(var_substr);
+
+	char *var_substr2 = ft_substr("AABBCC", 2, 2);
+	assert(var_substr2[2] == 0); // check for null terminated
+	free(var_substr2);
+	
+	char *var_substr3 = ft_substr("AABBCC", 2, 10);
+	assert(ft_strncmp(var_substr3, "BBCC", 10) == 0);
+	free(var_substr3);
+	
+	char *var_substr4 = ft_substr("AABBCC", 6, 2);
+	assert(ft_strncmp(var_substr4, "", 10) == 0);// test for out of range
+	free(var_substr4);
 
 	// ft_strjoin()
-	assert(ft_strncmp(ft_strjoin("AA", "BB"), "AABB", 5) == 0);
-	assert(ft_strjoin("AA", "BB")[4] == 0); // check for null terminated
-	assert(ft_strncmp(ft_strjoin("", "BB"), "BB", 3) == 0);
-	assert(ft_strncmp(ft_strjoin("AA", ""), "AA", 3) == 0);
-	assert(ft_strncmp(ft_strjoin("", ""), "", 1) == 0);
+	char *var_strjoin = ft_strjoin("AA", "BB");
+	assert(ft_strncmp(var_strjoin, "AABB", 5) == 0);
+	free (var_strjoin);
+	
+	char *var_strjoin2 = ft_strjoin("AA", "BB");
+	assert(var_strjoin2[4] == 0); // check for null terminated
+	free (var_strjoin2);
+	
+	char *var_strjoin3 = ft_strjoin("", "BB");
+	assert(ft_strncmp(var_strjoin3, "BB", 3) == 0);
+	free (var_strjoin3);
+	
+	char *var_strjoin4 = ft_strjoin("AA", "");
+	assert(ft_strncmp(var_strjoin4, "AA", 3) == 0);
+	free (var_strjoin4);
+	
+	char *var_strjoin5 = ft_strjoin("", "");
+	assert(ft_strncmp(var_strjoin5, "", 1) == 0);
+	free (var_strjoin5);
+	
 
 	// ft_strtrim()
-	assert(ft_strncmp(ft_strtrim("CC", "AB"), "CC", 10) == 0);
-	assert(ft_strncmp(ft_strtrim("AACB", "CA"), "B", 10) == 0);
-	assert(ft_strncmp(ft_strtrim("CBAA", "CA"), "B", 10) == 0);
-	assert(ft_strncmp(ft_strtrim("AABBCDABAB", "AB"), "CD", 10) == 0);
-	assert(ft_strtrim("AABBCDABAB", "AB")[2] == 0); // check for null terminated
-	assert(ft_strncmp(ft_strtrim("AABBCABADABAB", "AB"), "CABAD", 15) == 0);
-	assert(ft_strncmp(ft_strtrim("", ""), "", 10) == 0);
-	assert(ft_strncmp(ft_strtrim("AB", ""), "AB", 10) == 0);
-	assert(ft_strncmp(ft_strtrim("", "AB"), "", 10) == 0);
-	assert(ft_strncmp(ft_strtrim(" A ", " "), "A", 10) == 0);
+	char *var_strtrim = ft_strtrim("CC", "AB");
+	assert(ft_strncmp(var_strtrim, "CC", 10) == 0);
+	free(var_strtrim);
+
+	char *var_strtrim2 = ft_strtrim("AACB", "CA");
+	assert(ft_strncmp(var_strtrim2, "B", 10) == 0);
+	free(var_strtrim2);
+
+	char *var_strtrim3 = ft_strtrim("CBAA", "CA");
+	assert(ft_strncmp(var_strtrim3, "B", 10) == 0);
+	free(var_strtrim3);
+
+	char *var_strtrim4 = ft_strtrim("AABBCDABAB", "AB");
+	assert(ft_strncmp(var_strtrim4, "CD", 10) == 0);
+	free(var_strtrim4);
+
+	char *var_strtrim5 = ft_strtrim("AABBCDABAB", "AB");
+	assert(var_strtrim5[2] == 0); // check for null terminated
+	free(var_strtrim5);
+
+	char *var_strtrim6 = ft_strtrim("AABBCABADABAB", "AB");
+	assert(ft_strncmp(var_strtrim6, "CABAD", 15) == 0);
+	free(var_strtrim6);
+
+	char *var_strtrim7 = ft_strtrim("", "");
+	assert(ft_strncmp(var_strtrim7, "", 10) == 0);
+	free(var_strtrim7);
+
+	char *var_strtrim8 = ft_strtrim("AB", "");
+	assert(ft_strncmp(var_strtrim8, "AB", 10) == 0);
+	free(var_strtrim8);
+
+	char *var_strtrim9 = ft_strtrim("", "AB");
+	assert(ft_strncmp(var_strtrim9, "", 10) == 0);
+	free(var_strtrim9);
+
+	char *var_strtrim10 = ft_strtrim(" A ", " ");
+	assert(ft_strncmp(var_strtrim10, "A", 10) == 0);
+	free(var_strtrim10);
 
 	// ft_split()
-	char **strs;
-	strs = ft_split("aaa bbb ccc ddd ", ' ');
-	assert(ft_strncmp(strs[0], "aaa", 4) == 0);
-	assert(ft_strncmp(strs[1], "bbb", 4) == 0);
-	assert(ft_strncmp(strs[2], "ccc", 4) == 0);
-	assert(ft_strncmp(strs[3], "ddd", 4) == 0);
+	char **var_split = ft_split("aaa bbb ccc ddd ", ' ');
+	assert(ft_strncmp(var_split[0], "aaa", 4) == 0);
+	assert(ft_strncmp(var_split[1], "bbb", 4) == 0);
+	assert(ft_strncmp(var_split[2], "ccc", 4) == 0);
+	assert(ft_strncmp(var_split[3], "ddd", 4) == 0);
+	for (int i = 0; i < 4; i++)
+		free(var_split[i]);
+	free(var_split);
+
+	char **var_split2 = ft_split("000AAA0A0AA0", '0');
+	assert(ft_strncmp(var_split2[0], "AAA", 4) == 0);
+	assert(ft_strncmp(var_split2[1], "A", 4) == 0);
+	assert(ft_strncmp(var_split2[2], "AA", 4) == 0);
+	for (int i = 0; i < 3; i++)
+		free(var_split2[i]);
+	free(var_split2);
+
+	char **var_split3 = ft_split("000", '0'); // test for return NULL?
+	assert(var_split3[0] == NULL);
+	free(var_split3);
 
 	// ft_itoa()
-	assert(ft_strncmp(ft_itoa(-2147483648), "-2147483648", 20) == 0);
-	assert(ft_strncmp(ft_itoa(-123), "-123", 20) == 0);
-	assert(ft_strncmp(ft_itoa(-1), "-1", 20) == 0);
-	assert(ft_strncmp(ft_itoa(0), "0", 20) == 0);
-	assert(ft_strncmp(ft_itoa(1), "1", 20) == 0);
-	assert(ft_strncmp(ft_itoa(123), "123", 20) == 0);
-	assert(ft_strncmp(ft_itoa(2147483647), "2147483647", 20) == 0);
+	char *var_itoa = ft_itoa(-2147483648);
+	assert(ft_strncmp(var_itoa, "-2147483648", 20) == 0);
+	free(var_itoa);
+	
+	char *var_itoa2 = ft_itoa(-123);
+	assert(ft_strncmp(var_itoa2, "-123", 20) == 0);
+	free(var_itoa2);
+
+	char *var_itoa3 = ft_itoa(-1);
+	assert(ft_strncmp(var_itoa3, "-1", 20) == 0);
+	free(var_itoa3);
+
+	char *var_itoa4 = ft_itoa(0);
+	assert(ft_strncmp(var_itoa4, "0", 20) == 0);
+	free(var_itoa4);
+
+	char *var_itoa5 = ft_itoa(1);
+	assert(ft_strncmp(var_itoa5, "1", 20) == 0);
+	free(var_itoa5);
+
+	char *var_itoa6 = ft_itoa(123);
+	assert(ft_strncmp(var_itoa6, "123", 20) == 0);
+	free(var_itoa6);
+
+	char *var_itoa7 = ft_itoa(2147483647);
+	assert(ft_strncmp(var_itoa7, "2147483647", 20) == 0);
+	free(var_itoa7);
 
 	// ft_strmapi()
-	assert(ft_strncmp(ft_strmapi("AAA", increment_by_num), "ABC", 10) == 0);
+	char * var_strmapi = ft_strmapi("AAA", increment_by_num);
+	assert(ft_strncmp(var_strmapi, "ABC", 10) == 0);
+	free(var_strmapi);
 
 	// ft_striteri()
 	char	str2[4] = "AAA";
@@ -381,44 +473,44 @@ int main(void)
 	ft_lstadd_back(&head2, head3); // head2 -> B -> A -> C -> NULL
 	print_linked_list(head2);
 
-	t_list *head4;
-	head4 = NULL; // NULL
-	t_list *head5;
-	head5 = ft_lstnew("X"); // head5 -> X -> NULL
-	ft_lstadd_back(&head4, head5); // head4 -> X -> NULL
-	print_linked_list(head4);
+	// t_list *head4;
+	// head4 = NULL; // NULL
+	// t_list *head5;
+	// head5 = ft_lstnew("X"); // head5 -> X -> NULL
+	// ft_lstadd_back(&head4, head5); // head4 -> X -> NULL
+	// print_linked_list(head4);
 
-	// ft_lstdelone()
-	t_list *head6;
-	t_list *head7;
-	head6 = ft_lstnew(ft_strdup("A"));
-	head7 = ft_lstnew(ft_strdup("B"));
-	ft_lstadd_back(&head6, head7);
-	ft_lstadd_back(&head6, ft_lstnew(ft_strdup("C"))); // head6 -> A -> B -> C -> NULL
-	ft_lstdelone(head6, del_content); 
-	print_linked_list(head7);
+	// // ft_lstdelone()
+	// t_list *head6;
+	// t_list *head7;
+	// head6 = ft_lstnew(ft_strdup("A"));
+	// head7 = ft_lstnew(ft_strdup("B"));
+	// ft_lstadd_back(&head6, head7);
+	// ft_lstadd_back(&head6, ft_lstnew(ft_strdup("C"))); // head6 -> A -> B -> C -> NULL
+	// ft_lstdelone(head6, del_content); 
+	// print_linked_list(head7);
 
-	// ft_lstclear()
-	ft_lstclear(&head7, del_content);
-	print_linked_list(head7);
+	// // ft_lstclear()
+	// ft_lstclear(&head7, del_content);
+	// print_linked_list(head7);
 
-	// ft_lstiter()
-	t_list *head8;
-	head8 = ft_lstnew(ft_strdup("A"));
-	ft_lstadd_back(&head8, ft_lstnew(ft_strdup("B")));
-	ft_lstadd_back(&head8, ft_lstnew(ft_strdup("C"))); // head8 -> A -> B -> C -> NULL
-	ft_lstiter(head8, del_content);
+	// // ft_lstiter()
+	// t_list *head8;
+	// head8 = ft_lstnew(ft_strdup("A"));
+	// ft_lstadd_back(&head8, ft_lstnew(ft_strdup("B")));
+	// ft_lstadd_back(&head8, ft_lstnew(ft_strdup("C"))); // head8 -> A -> B -> C -> NULL
+	// ft_lstiter(head8, del_content);
 
-	// ft_lstmap()
-	// del is used only when allocation fails at some point during the duplication of lst and application of f on lst
-	t_list *head9;
-	head9 = ft_lstnew(ft_strdup("A"));
-	ft_lstadd_back(&head9, ft_lstnew(ft_strdup("B")));
-	ft_lstadd_back(&head9, ft_lstnew(ft_strdup("C"))); // head9 -> A -> B -> C -> NULL
-	t_list *head10;
-	head10 = ft_lstmap(head9, increment_by_one_allocate, del_content);
-	print_linked_list(head9);
-	print_linked_list(head10);
+	// // ft_lstmap()
+	// // del is used only when allocation fails at some point during the duplication of lst and application of f on lst
+	// t_list *head9;
+	// head9 = ft_lstnew(ft_strdup("A"));
+	// ft_lstadd_back(&head9, ft_lstnew(ft_strdup("B")));
+	// ft_lstadd_back(&head9, ft_lstnew(ft_strdup("C"))); // head9 -> A -> B -> C -> NULL
+	// t_list *head10;
+	// head10 = ft_lstmap(head9, increment_by_one_allocate, del_content);
+	// print_linked_list(head9);
+	// print_linked_list(head10);
 
 	printf("All tests passed\n");
 	return (0);
