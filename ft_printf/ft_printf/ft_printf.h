@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:48:06 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/01 14:05:35 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/02 18:00:58 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <unistd.h>
 # include <stddef.h>
 # include <stdarg.h>
+# include <stdlib.h>
 
 int	ft_printf(const char *, ...);
 
