@@ -27,21 +27,21 @@ static void	print_linked_list(t_list *node)
 	}
 }
 
-// static void	del_content(void *content)
-// {
-// 	free(content);
-// }
+static void	del_content(void *content)
+{
+	free(content);
+}
 
-// static void	*increment_by_one_allocate(void *content)
-// {
-// 	char	*copy;
+static void	*increment_by_one_allocate(void *content)
+{
+	char	*copy;
 
-// 	copy = ft_strdup((char *)content);
-// 	if (copy == NULL)
-// 		return (NULL);
-// 	copy++;
-// 	return (copy);
-// }
+	copy = ft_strdup((char *)content);
+	if (copy == NULL)
+		return (NULL);
+	copy++;
+	return (copy);
+}
 
 int main(void)
 {
@@ -473,44 +473,49 @@ int main(void)
 	ft_lstadd_back(&head2, head3); // head2 -> B -> A -> C -> NULL
 	print_linked_list(head2);
 
-	// t_list *head4;
-	// head4 = NULL; // NULL
-	// t_list *head5;
-	// head5 = ft_lstnew("X"); // head5 -> X -> NULL
-	// ft_lstadd_back(&head4, head5); // head4 -> X -> NULL
-	// print_linked_list(head4);
+	t_list *head4;
+	head4 = NULL; // NULL
+	t_list *head5;
+	head5 = ft_lstnew("X"); // head5 -> X -> NULL
+	ft_lstadd_back(&head4, head5); // head4 -> X -> NULL
+	print_linked_list(head4);
 
-	// // ft_lstdelone()
-	// t_list *head6;
-	// t_list *head7;
-	// head6 = ft_lstnew(ft_strdup("A"));
-	// head7 = ft_lstnew(ft_strdup("B"));
-	// ft_lstadd_back(&head6, head7);
-	// ft_lstadd_back(&head6, ft_lstnew(ft_strdup("C"))); // head6 -> A -> B -> C -> NULL
-	// ft_lstdelone(head6, del_content); 
-	// print_linked_list(head7);
+	// ft_lstdelone()
+	t_list *head6;
+	t_list *head7;
+	head6 = ft_lstnew(ft_strdup("A"));
+	head7 = ft_lstnew(ft_strdup("B"));
+	ft_lstadd_back(&head6, head7);
+	ft_lstadd_back(&head6, ft_lstnew(ft_strdup("C"))); // head6 -> A -> B -> C -> NULL
+	ft_lstdelone(head6, del_content); 
+	print_linked_list(head7);
 
-	// // ft_lstclear()
-	// ft_lstclear(&head7, del_content);
-	// print_linked_list(head7);
+	// ft_lstclear()
+	ft_lstclear(&head7, del_content);
+	print_linked_list(head7);
 
-	// // ft_lstiter()
-	// t_list *head8;
-	// head8 = ft_lstnew(ft_strdup("A"));
-	// ft_lstadd_back(&head8, ft_lstnew(ft_strdup("B")));
-	// ft_lstadd_back(&head8, ft_lstnew(ft_strdup("C"))); // head8 -> A -> B -> C -> NULL
-	// ft_lstiter(head8, del_content);
+	// ft_lstiter()
+	t_list *head8;
+	head8 = ft_lstnew(ft_strdup("A"));
+	ft_lstadd_back(&head8, ft_lstnew(ft_strdup("B")));
+	ft_lstadd_back(&head8, ft_lstnew(ft_strdup("C"))); // head8 -> A -> B -> C -> NULL
+	ft_lstiter(head8, del_content);
 
-	// // ft_lstmap()
-	// // del is used only when allocation fails at some point during the duplication of lst and application of f on lst
-	// t_list *head9;
-	// head9 = ft_lstnew(ft_strdup("A"));
-	// ft_lstadd_back(&head9, ft_lstnew(ft_strdup("B")));
-	// ft_lstadd_back(&head9, ft_lstnew(ft_strdup("C"))); // head9 -> A -> B -> C -> NULL
-	// t_list *head10;
-	// head10 = ft_lstmap(head9, increment_by_one_allocate, del_content);
-	// print_linked_list(head9);
-	// print_linked_list(head10);
+	// ft_lstmap()
+	// del is used only when allocation fails at some point during the duplication of lst and application of f on lst
+	t_list *head9;
+	head9 = ft_lstnew(ft_strdup("A"));
+	ft_lstadd_back(&head9, ft_lstnew(ft_strdup("B")));
+	ft_lstadd_back(&head9, ft_lstnew(ft_strdup("C"))); // head9 -> A -> B -> C -> NULL
+	t_list *head10;
+	head10 = ft_lstmap(head9, increment_by_one_allocate, del_content);
+	print_linked_list(head9);
+	print_linked_list(head10);
+
+	printf("###");
+	printf("%p", NULL);
+	ft_putstr_fd(NULL,1);
+	printf("###");
 
 	printf("All tests passed\n");
 	return (0);
