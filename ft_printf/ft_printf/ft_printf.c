@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:48:03 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/02 19:23:35 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/03 17:43:54 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ one hex digit
 		  62 / 16 = 3
 		   3 % 16 = 3	-> digits[14] = '3'
 */
-char *ft_itoa_hex(size_t n)
+static char *ft_itoa_hex(size_t n)
 {
     size_t    		tmp;
     int             len;
@@ -158,30 +158,6 @@ static void	ft_strtoupper(char *s)
 	}
 }
 
-// static int	ft_putaddr(void *n)
-// {
-// 	void	*p;
-// 	int		len;
-
-// 	len = 0;
-// 	if (n == -2147483648)
-// 	{
-// 		ft_putstr("-2147483648");
-// 		return (11);
-// 	}
-// 	if (n < 0)
-// 	{
-// 		ft_putchar('-');
-// 		len++;
-// 		n = -n;
-// 	}
-// 	if (n >= 10)
-// 		len += ft_putnbr(n / 10);
-// 	ft_putchar(n % 10 + '0');
-// 	len++;
-// 	return (len);
-// }
-
 int	ft_printf(const char *s, ...)
 {
 	int		count;
@@ -190,15 +166,14 @@ int	ft_printf(const char *s, ...)
 	size_t	addr;
 	va_list	args;
 
-	//Initialize va_list
 	va_start(args, s);
-
-	// print the stuff out
 	count = 0;
 	i = 0;
 	while (s[i] != '\0')
 	{
-		if (s[i] == '%' && s[i + 1] != '\0')
+		if (s[i] == '%' && s[i + 1] == '\0')
+			break ;
+		if (s[i] == '%')
 		{
 			i++;
 			if (s[i] == 'c')
@@ -242,6 +217,7 @@ int	ft_printf(const char *s, ...)
 				count += ft_putchar('%');
 			else
 			{
+				va_end(args);
 				return (-1);
 			}
 			i++;
@@ -256,22 +232,14 @@ int	ft_printf(const char *s, ...)
 	return (count);
 }
 
-/*
-printf("\0") doesnt compile with `cc -Wall, -Wextra, and -Werror` as it gives an error
-Hence, it cannot take something like "abc\0abc" as the 0th argument.
-
-Also test for null as input...
-
-Also test what happens when we provide "abc%" as input
-*/
-
 #include <stdio.h>
 #include <limits.h>
+
 int	main(void)
 {
-	// No specifier tests
-	printf("abc\n");
-	printf(" // returned_value = %d\n", ft_printf("abc")); // returns 3
+	// // No specifier tests
+	// printf("abc\n");
+	// printf(" // returned_value = %d\n", ft_printf("abc")); // returns 3
 
 	// // Specifier %p tests
 	// int x = 42;
@@ -370,22 +338,61 @@ int	main(void)
 	// printf("abc%%\n");
 	// printf(" // returned_value = %d\n", ft_printf("abc%%"));
 
-	// Specifier %c tests
-	printf(" // returned_value = %d\n", ft_printf("abc%c", 'd')); // returns 7 as the % and d is read as separate character
+	// // Specifier %c tests
+	// printf(" // returned_value = %d\n", ft_printf("abc%c", 'd')); // returns 7 as the % and d is read as separate character
 
-	// Specifier %s tests
-	printf(" // returned_value = %d\n", printf("abc%s", "abc"));
+	// // Specifier %s tests
+	// printf(" // returned_value = %d\n", printf("abc%s", "abc"));
 
-	// Specifier %d tests
-	printf(" // returned_value = %d\n", ft_printf("abc%d", 7));
-	printf(" // returned_value = %d\n", ft_printf("abc%d", 0));
-	printf(" // returned_value = %d\n", ft_printf("abc%d", -7));
+	// // Specifier %d tests
+	// printf(" // returned_value = %d\n", ft_printf("abc%d", 7));
+	// printf(" // returned_value = %d\n", ft_printf("abc%d", 0));
+	// printf(" // returned_value = %d\n", ft_printf("abc%d", -7));
 
-	// Specifier %i tests
-	printf(" // returned_value = %d\n", printf("abc%i", -123)); 
+	// // Specifier %i tests
+	// printf(" // returned_value = %d\n", printf("abc%i", -123)); 
 
 	// Fail case
-	// printf(" // returned_value = %d\n", ft_printf("%f", 1.1)); // Unsupported modifier returns -1 and prints nothing
+	// printf(" // returned_value = %d\n", ft_printf(""));
+	// printf(" // returned_value = %d\n", printf(""));
+	// printf(" // returned_value = %d\n", ft_printf("", 1));
+	// printf(" // returned_value = %d\n", printf("", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc%"));
+	// printf(" // returned_value = %d\n", printf("abc%"));
+	// printf(" // returned_value = %d\n", ft_printf("abc%", 1));
+	// printf(" // returned_value = %d\n", printf("abc%", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc%%%"));
+	// printf(" // returned_value = %d\n", printf("abc%%%"));
+	// printf(" // returned_value = %d\n", ft_printf("abc%%%", 1));
+	// printf(" // returned_value = %d\n", printf("abc%%%", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc% %"));
+	// printf(" // returned_value = %d\n", printf("abc% %"));
+	// printf(" // returned_value = %d\n", ft_printf("abc% %", 1));
+	// printf(" // returned_value = %d\n", printf("abc% %", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc% % "));
+	// printf(" // returned_value = %d\n", printf("abc% % "));
+	// printf(" // returned_value = %d\n", ft_printf("abc% % ", 1));
+	// printf(" // returned_value = %d\n", printf("abc% % ", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc%l%l"));
+	// printf(" // returned_value = %d\n", printf("abc%l%l"));
+	// printf(" // returned_value = %d\n", ft_printf("abc%l%l", 1));
+	// printf(" // returned_value = %d\n", printf("abc%l%l", 1));
+
+	// printf(" // returned_value = %d\n", ft_printf("abc% %l"));
+	// printf(" // returned_value = %d\n", printf("abc% %l"));
+	// printf(" // returned_value = %d\n", ft_printf("abc% %l", 1));
+	// printf(" // returned_value = %d\n", printf("abc% %l", 1));	
 	
+	// printf(" // returned_value = %d\n", ft_printf("abc%f"));
+	// printf(" // returned_value = %d\n", printf("abc%f"));
+	// printf(" // returned_value = %d\n", ft_printf("abc%f", 1.1));
+	// printf(" // returned_value = %d\n", printf("abc%f", 1.1));
+
 	return (0);
 }
+
