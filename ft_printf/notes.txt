@@ -1,1 +1,0 @@
-should we name the prototype   `int		ft_printf(const char *str, ...);` opposed to the documentation where the function identifier is left out as C do not require it?
