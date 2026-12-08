@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:48:03 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/04 13:39:39 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/08 12:54:51 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,38 +103,82 @@ int	ft_printf(const char *s, ...)
 
 int	main(void)
 {
-	// // No specifier tests
-	// printf("abc\n");
-	// printf(" // returned_value = %d\n", ft_printf("abc")); // returns 3
+	// No specifier tests
+	printf(" // returned_value = %d\n", printf("abc"));
+	printf(" // returned_value = %d\n", ft_printf("abc"));
+	printf(" // returned_value = %d\n", printf("abc\n"));
+	printf(" // returned_value = %d\n", ft_printf("abc\n"));
 
-	// // Specifier %p tests
-	// int x = 42;
-	// int y = 67;
-	// int z = 69;
-	// printf("%p\n", &x);
-	// printf(" // returned_value = %d\n", ft_printf("%p", &x));
-	// printf("%p\n", &y);
-	// printf(" // returned_value = %d\n", ft_printf("%p", &y));
-	// printf("%p\n", &z);
-	// printf(" // returned_value = %d\n", ft_printf("%p", &z));
-	// printf("%p\n", NULL);
-	// printf(" // returned_value = %d\n", ft_printf("%p", NULL));
-	// printf("%p\n", (void *)0);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)0));
-	// printf("%p\n", (void *)1);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)1));
-	// printf("%p\n", (void *)9);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)9));
-	// printf("%p\n", (void *)10);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)10));
-	// printf("%p\n", (void *)15);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)15));
-	// printf("%p\n", (void *)16);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)16));
-	// printf("%p\n", (void *)1000);
-	// printf(" // returned_value = %d\n", ft_printf("%p", (void *)1000));
-	// printf("abc%p\n", (void *)-1);
-	// printf(" // returned_value = %d\n", ft_printf("abc%p", (void *)-1));
+	// Specifier %c tests
+	printf(" // returned_value = %d\n", printf("abc%c", 'd'));
+	printf(" // returned_value = %d\n", ft_printf("abc%c", 'd'));
+	printf(" // returned_value = %d\n", printf("%cbc%c", 'a', 'd'));
+	printf(" // returned_value = %d\n", ft_printf("%cbc%c", 'a', 'd'));
+
+	// Specifier %s tests
+	printf(" // returned_value = %d\n", printf("abc%s", "abc"));
+	printf(" // returned_value = %d\n", ft_printf("abc%s", "abc"));
+	printf(" // returned_value = %d\n", printf("abc%s%c", "abc", "abc"));
+	printf(" // returned_value = %d\n", ft_printf("abc%s%c", "abc", "abc"));
+
+	// Specifier %p tests
+	int x = 42;
+	int y = 67;
+	int z = 69;
+	printf("%p\n", &x);
+	printf(" // returned_value = %d\n", ft_printf("%p", &x));
+	printf("%p\n", &y);
+	printf(" // returned_value = %d\n", ft_printf("%p", &y));
+	printf("%p\n", &z);
+	printf(" // returned_value = %d\n", ft_printf("%p", &z));
+	printf("%p\n", NULL);
+	printf(" // returned_value = %d\n", ft_printf("%p", NULL));
+	printf("%p\n", (void *)0);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)0));
+	printf("%p\n", (void *)1);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)1));
+	printf("%p\n", (void *)9);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)9));
+	printf("%p\n", (void *)10);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)10));
+	printf("%p\n", (void *)15);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)15));
+	printf("%p\n", (void *)16);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)16));
+	printf("%p\n", (void *)1000);
+	printf(" // returned_value = %d\n", ft_printf("%p", (void *)1000));
+	printf("abc%p\n", (void *)-1);
+	printf(" // returned_value = %d\n", ft_printf("abc%p", (void *)-1));
+
+	// Specifier %d tests
+	printf(" // returned_value = %d\n", ft_printf("abc%d", INT_MAX));
+	printf(" // returned_value = %d\n", ft_printf("abc%d", 7));
+	printf(" // returned_value = %d\n", ft_printf("abc%d", 0));
+	printf(" // returned_value = %d\n", ft_printf("abc%d", -7));
+	printf(" // returned_value = %d\n", ft_printf("abc%d", INT_MIN));
+
+	// Specifier %i tests
+	printf(" // returned_value = %d\n", ft_printf("abc%i", INT_MAX));
+	printf(" // returned_value = %d\n", ft_printf("abc%i", 7));
+	printf(" // returned_value = %d\n", ft_printf("abc%i", 0));
+	printf(" // returned_value = %d\n", ft_printf("abc%i", -7));
+	printf(" // returned_value = %d\n", ft_printf("abc%i", INT_MIN));
+
+	// // Specifier %u tests
+	printf("%u\n", 0);
+	printf(" // returned_value = %d\n", ft_printf("%u", 0));
+	printf("%u\n", 1);
+	printf(" // returned_value = %d\n", ft_printf("%u", 1));
+	printf("%u\n", 123);
+	printf(" // returned_value = %d\n", ft_printf("%u", 123));
+	printf("%u\n", INT_MAX);
+	printf(" // returned_value = %d\n", ft_printf("%u", INT_MAX));
+	printf("%u\n", -1);
+	printf(" // returned_value = %d\n", ft_printf("%u", -1));
+	printf("%u\n", -123);
+	printf(" // returned_value = %d\n", ft_printf("%u", -123));
+	printf("%u\n", INT_MIN);
+	printf(" // returned_value = %d\n", ft_printf("%u", INT_MIN));
 
 	// Specifier %x tests
     printf("%x\n", 0); // 0
@@ -180,92 +224,64 @@ int	main(void)
 	printf("%X\n", -10); // FFFFFFF6
 	printf(" // returned_value = %d\n", ft_printf("%X", -10));
 
-	// // Specifier %u tests
-	// printf("%u\n", 0);
-	// printf(" // returned_value = %d\n", ft_printf("%u", 0));
-	// printf("%u\n", 1);
-	// printf(" // returned_value = %d\n", ft_printf("%u", 1));
-	// printf("%u\n", 123);
-	// printf(" // returned_value = %d\n", ft_printf("%u", 123));
-	// printf("%u\n", INT_MAX);
-	// printf(" // returned_value = %d\n", ft_printf("%u", INT_MAX));
-	// printf("%u\n", -1);
-	// printf(" // returned_value = %d\n", ft_printf("%u", -1));
-	// printf("%u\n", -123);
-	// printf(" // returned_value = %d\n", ft_printf("%u", -123));
-	// printf("%u\n", INT_MIN);
-	// printf(" // returned_value = %d\n", ft_printf("%u", INT_MIN));
-
-	// // Specifier %% tests
-	// printf("%%\n");
-	// printf(" // returned_value = %d\n", ft_printf("%%"));
-	// printf("%%%%\n");
-	// printf(" // returned_value = %d\n", ft_printf("%%%%"));
-	// printf("abc%%\n");
-	// printf(" // returned_value = %d\n", ft_printf("abc%%"));
-
-	// // Specifier %c tests
-	// printf(" // returned_value = %d\n", ft_printf("abc%c", 'd'));
-
-	// // Specifier %s tests
-	// printf(" // returned_value = %d\n", printf("abc%s", "abc"));
-
-	// // Specifier %d tests
-	// printf(" // returned_value = %d\n", ft_printf("abc%d", 7));
-	// printf(" // returned_value = %d\n", ft_printf("abc%d", 0));
-	// printf(" // returned_value = %d\n", ft_printf("abc%d", -7));
-
-	// // Specifier %i tests
-	// printf(" // returned_value = %d\n", printf("abc%i", -123)); 
+	// Specifier %% tests
+	printf("%%\n");
+	printf(" // returned_value = %d\n", ft_printf("%%"));
+	printf("%%%%\n");
+	printf(" // returned_value = %d\n", ft_printf("%%%%"));
+	printf("abc%%\n");
+	printf(" // returned_value = %d\n", ft_printf("abc%%"));
 
 	// Fail case
-	// printf(" // returned_value = %d\n", ft_printf(""));
-	// printf(" // returned_value = %d\n", printf(""));
-	// printf(" // returned_value = %d\n", ft_printf("", 1));
-	// printf(" // returned_value = %d\n", printf("", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc%"));
-	// printf(" // returned_value = %d\n", printf("abc%"));
-	// printf(" // returned_value = %d\n", ft_printf("abc%", 1));
-	// printf(" // returned_value = %d\n", printf("abc%", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc%%%"));
-	// printf(" // returned_value = %d\n", printf("abc%%%"));
-	// printf(" // returned_value = %d\n", ft_printf("abc%%%", 1));
-	// printf(" // returned_value = %d\n", printf("abc%%%", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc% %"));
-	// printf(" // returned_value = %d\n", printf("abc% %"));
-	// printf(" // returned_value = %d\n", ft_printf("abc% %", 1));
-	// printf(" // returned_value = %d\n", printf("abc% %", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc% % "));
-	// printf(" // returned_value = %d\n", printf("abc% % "));
-	// printf(" // returned_value = %d\n", ft_printf("abc% % ", 1));
-	// printf(" // returned_value = %d\n", printf("abc% % ", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc%l%l"));
-	// printf(" // returned_value = %d\n", printf("abc%l%l"));
-	// printf(" // returned_value = %d\n", ft_printf("abc%l%l", 1));
-	// printf(" // returned_value = %d\n", printf("abc%l%l", 1));
-
-	// printf(" // returned_value = %d\n", ft_printf("abc% %l"));
-	// printf(" // returned_value = %d\n", printf("abc% %l"));
-	// printf(" // returned_value = %d\n", ft_printf("abc% %l", 1));
-	// printf(" // returned_value = %d\n", printf("abc% %l", 1));	
+	printf(" // returned_value = %d\n", printf(""));
+	printf(" // returned_value = %d\n", ft_printf(""));
+	printf(" // returned_value = %d\n", printf("", 1));
+	printf(" // returned_value = %d\n", ft_printf("", 1));
 	
-	// printf(" // returned_value = %d\n", ft_printf("abc%f"));
-	// printf(" // returned_value = %d\n", printf("abc%f"));
-	// printf(" // returned_value = %d\n", ft_printf("abc%f", 1.1));
-	// printf(" // returned_value = %d\n", printf("abc%f", 1.1));
-
-	// TEST THIS ON MAC as it will affect how ft_putstr() is coded
+	printf(" // returned_value = %d\n", printf("abc%"));
+	printf(" // returned_value = %d\n", ft_printf("abc%"));
+	printf(" // returned_value = %d\n", printf("abc%", 1));
+	printf(" // returned_value = %d\n", ft_printf("abc%", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc%%%"));
+	printf(" // returned_value = %d\n", ft_printf("abc%%%"));
+	printf(" // returned_value = %d\n", printf("abc%%%", 1));
+	printf(" // returned_value = %d\n", ft_printf("abc%%%", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc% %"));
+	printf(" // returned_value = %d\n", ft_printf("abc% %"));
+	printf(" // returned_value = %d\n", printf("abc% %", 1));
+	printf(" // returned_value = %d\n", ft_printf("abc% %", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc% % "));
+	printf(" // returned_value = %d\n", ft_printf("abc% % "));
+	printf(" // returned_value = %d\n", printf("abc% % ", 1));
+	printf(" // returned_value = %d\n", ft_printf("abc% % ", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc%l%l"));
+	printf(" // returned_value = %d\n", ft_printf("abc%l%l"));
+	printf(" // returned_value = %d\n", printf("abc%l%l", 1));
+	printf(" // returned_value = %d\n", ft_printf("abc%l%l", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc% %l"));
+	printf(" // returned_value = %d\n", ft_printf("abc% %l"));
+	printf(" // returned_value = %d\n", printf("abc% %l", 1));	
+	printf(" // returned_value = %d\n", ft_printf("abc% %l", 1));
+	
+	printf(" // returned_value = %d\n", printf("abc%f"));
+	printf(" // returned_value = %d\n", ft_printf("abc%f"));
+	printf(" // returned_value = %d\n", printf("abc%f", 1.1));
+	printf(" // returned_value = %d\n", ft_printf("abc%f", 1.1));
+	
+	printf(" // returned_value = %d\n", printf("%s"));
+	printf(" // returned_value = %d\n", ft_printf("%s"));
 	printf(" // returned_value = %d\n", printf("%s", NULL));
-	printf(" // returned_value = %d\n", tfprintf("%s", NULL));
+	printf(" // returned_value = %d\n", ft_printf("%s", NULL));
 
-	// should we name the prototype `int ft_printf(const char *str, ...);`
-	// as opposed to the documentation where the function identifier 
-	// is left out as C do not require it?
+	printf(" // returned_value = %d\n", printf("%c"));
+	printf(" // returned_value = %d\n", ft_printf("%c"));
+	printf(" // returned_value = %d\n", printf("%c", "str"));
+	printf(" // returned_value = %d\n", ft_printf("%c", "str"));
 
 	return (0);
 }
