@@ -1,0 +1,12 @@
+ccc -D BUFFER_SIZE=42 *.c
+ccc *.c
+
+for n in 1 2 3 5 10 42 100 9999 10000000; do
+	cc -Wall -Wextra -Werror -D BUFFER_SIZE=$n *.c -o gnl_$n
+	./gnl_$n > out_$n.txt
+	diff test.txt out_$n.txt && echo "BUFFER_SIZE=$n OK"
+done
+
+
+
+Currently fails when we have line that is very very long
