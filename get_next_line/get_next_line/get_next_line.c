@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:54:51 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/06 14:16:55 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/10 14:26:55 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,6 +144,7 @@ static char	*ft_read_to_stash(int fd, char *stash)
 		free(stash);
 		return (NULL);
 	}
+	buffer[0] = '\0';
 	stash = ft_fill_stash(fd, stash, buffer);
 	free(buffer);
 	return (stash);
@@ -177,15 +178,17 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
+/*
 // #include <stdio.h>
-// #include <fcntl.h>
+// #include <fcntl.h> // Defines O_RDONLY and open()
 
 // int	main(void)
 // {
 // 	int		fd;
 // 	char	*line;
 
-// 	fd = open("../test.txt", O_RDONLY); // Returns: >3 (number goes up as number of opened file increase). 0, 1 and 2 are stdin, stdout and stderr, -1 on error.
+//  // open() Returns: >3 (number goes up as number of opened file increase). 0, 1 and 2 are stdin, stdout and stderr, -1 on error.
+// 	fd = open("../test.txt", O_RDONLY); 
 // 	line = get_next_line(fd);
 // 	while (line)
 // 	{
@@ -230,3 +233,37 @@ char	*get_next_line(int fd)
 // 	return (0);
 // }
 
+
+// int main()
+// {
+// 	int fd;
+// 	char *line;
+	
+// 	fd = open("../test.txt", O_RDONLY);
+// 	printf("fd=%d\n", fd);
+// 	line = get_next_line(fd);
+// 	while (line != 0)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	close(fd);
+//  return (0);
+// }
+
+
+// int main()
+// {
+// 	char *line;
+	
+// 	line = get_next_line(0);
+// 	while (line != 0)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(0);
+// 	}
+// 	return (0);
+// }
+*/

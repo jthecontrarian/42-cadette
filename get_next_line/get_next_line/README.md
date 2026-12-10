@@ -98,3 +98,4 @@ stash after:   "def\ngh"
 - Ubuntu Linux manual. `man read` and `man open`
 - [Makefile Tutorial](https://makefiletutorial.com/)
 - [On file descriptors and read()](https://dev.to/aerrfig/get-next-line-a-42-project-to-learn-how-to-deal-with-file-descriptors-and-io-of-system-3652)
+- [Detailed get next line guide by LAnnur-S](https://medium.com/@lannur-s/gnl-c3cff1ee552b)
