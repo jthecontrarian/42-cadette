@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:54:51 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/10 14:26:55 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/10 14:49:12 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,9 @@ static char	*ft_trim_stash(char *s)
 Description:
 	Calls read() on fd repeatedly, appending each chunk to stash, until stash
 	contains a '\n' or read() returns 0 (EOF).
+
+Returns:
+	Put the given "buffer" into stash.
 
 Variables:
 	buffer: the chunk of malloc'ed space to store bytes from read(). chunks are
@@ -187,7 +190,8 @@ char	*get_next_line(int fd)
 // 	int		fd;
 // 	char	*line;
 
-//  // open() Returns: >3 (number goes up as number of opened file increase). 0, 1 and 2 are stdin, stdout and stderr, -1 on error.
+//  // open() Returns: >3 (number goes up as number of opened file increase). 
+//  // 0, 1 and 2 are stdin, stdout and stderr, -1 on error.
 // 	fd = open("../test.txt", O_RDONLY); 
 // 	line = get_next_line(fd);
 // 	while (line)
