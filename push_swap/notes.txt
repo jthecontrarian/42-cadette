@@ -1,0 +1,16 @@
+To fix:
+    to make sort_chunk return type rather than void
+    fix printing for rrr, rr, etc
+
+selection sort
+https://www.youtube.com/shorts/nadI4BM0Bvw
+
+bubble sort
+https://www.youtube.com/shorts/VxD5ENIH1rY
+
+merge sort
+https://www.youtube.com/shorts/FiZ_BfSI6XI
+
+
+
+make && ./push_swap --bench --medium 6 4 5 3 2 1 0
