@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:37:46 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:39:43 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 16:03:29 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,15 @@ swap a
 Swap the first two elements at the top of stack a. Do nothing if there is only
 one or no elements.
 */
-void	sa(t_stack *stack)
+void	sa(t_stack *stack, int ss)
 {
 	t_list	*l;
 	t_list	*r;
 	void	*temp;
 
 	(stack->sa)++;
+	if (!ss)
+		ft_fdprintf(1, "sa\n");
 	if (stack->a == NULL || stack->a->next == NULL)
 		return ;
 	l = stack->a;
@@ -31,7 +33,6 @@ void	sa(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	ft_fdprintf(1, "sa\n");
 }
 
 /*
@@ -39,13 +40,15 @@ swap b
 Swap the first two elements at the top of stack b. 
 Do nothing if there is only one or no elements.
 */
-void	sb(t_stack *stack)
+void	sb(t_stack *stack, int ss)
 {
 	t_list	*l;
 	t_list	*r;
 	void	*temp;
 
 	(stack->sb)++;
+	if (!ss)
+		ft_fdprintf(1, "sb\n");
 	if (stack->b == NULL || stack->b->next == NULL)
 		return ;
 	l = stack->b;
@@ -53,7 +56,6 @@ void	sb(t_stack *stack)
 	temp = l->content;
 	l->content = r->content;
 	r->content = temp;
-	ft_fdprintf(1, "sb\n");
 }
 
 /*
@@ -65,8 +67,9 @@ void	ss(t_stack *stack)
 	(stack->ss)++;
 	(stack->sa)--;
 	(stack->sb)--;
-	sa(stack);
-	sb(stack);
+	sa(stack, 1);
+	sb(stack, 1);
+	ft_fdprintf(1, "ss\n");
 }
 
 /*

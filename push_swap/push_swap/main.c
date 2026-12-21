@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:22:15 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:43:26 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/17 16:38:11 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,63 +63,71 @@ static t_stack	*create_stack(int argc, char **argv)
 		return (free_stack(stack));
 	if (stack->strategy == NONE)
 		stack->strategy = ADAPTIVE;
+	assign_disorder(stack);
 	return (stack);
 }
 
-static void	display_stack(t_stack *stack)
-{
-	t_list	*a;
-	t_list	*b;
+// static void	display_stack(t_stack *stack)
+// {
+// 	t_list	*a;
+// 	t_list	*b;
 
-	a = stack->a;
-	b = stack->b;
-	ft_fdprintf(1, "\n\n");
-	while (a || b)
+// 	a = stack->a;
+// 	b = stack->b;
+// 	ft_fdprintf(1, "\n\n");
+// 	while (a || b)
+// 	{
+// 		if (a)
+// 		{
+// 			ft_fdprintf(1, "%d ", *(int *)a->content);
+// 			a = a->next;
+// 		}
+// 		else
+// 			ft_fdprintf(1, "  ");
+// 		if (b)
+// 		{
+// 			ft_fdprintf(1, "%d", *(int *)b->content);
+// 			b = b->next;
+// 		}
+// 		else
+// 			ft_fdprintf(1, " ");
+// 		ft_fdprintf(1, "\n");
+// 	}
+// 	ft_fdprintf(1, "_ _\na b\n");
+// }
+
+int	choose_sort(t_stack *stack)
+{
+	if (stack->strategy == SIMPLE)
+		minmax_sort(stack);
+	else if (stack->strategy == MEDIUM)
 	{
-		if (a)
-		{
-			ft_fdprintf(1, "%d ", *(int *)a->content);
-			a = a->next;
-		}
-		else
-			ft_fdprintf(1, "  ");
-		if (b)
-		{
-			ft_fdprintf(1, "%d", *(int *)b->content);
-			b = b->next;
-		}
-		else
-			ft_fdprintf(1, " ");
-		ft_fdprintf(1, "\n");
+		if (!chunk_sort(stack))
+			return (ft_fdprintf(2, "Error\n"), free_stack(stack), 1);
 	}
-	ft_fdprintf(1, "_ _\na b\n");
+	else if (stack->strategy == COMPLEX)
+		radix_sort(stack);
+	else if (stack->strategy == NONE || stack->strategy == ADAPTIVE)
+	{
+		if (!adaptive_sort(stack))
+			return (ft_fdprintf(2, "Error\n"), free_stack(stack), 1);
+	}
+	return (0);
 }
 
-/*
-	Sort till stack a has smallest at top
-*/
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack;
 
-	if (argc == 1)
-		return (1);
 	stack = create_stack(argc, argv);
 	if (!stack)
-	{
-		ft_fdprintf(2, "Error\n");
-		return (1);
-	}
+		return (ft_fdprintf(2, "Error\n"), 1);
+	if (!stack->a)
+		return (free_stack(stack), 0);
 	if (!sorted(stack->a))
 	{
-		if (stack->strategy == SIMPLE)
-			minmax_sort(stack);
-		else if (stack->strategy == MEDIUM)
-			chunk_sort(stack);
-		else if (stack->strategy == COMPLEX)
-			radix_sort(stack);
-		else if (stack->strategy == NONE || stack->strategy == ADAPTIVE)
-			adaptive_sort(stack);
+		if (choose_sort(stack) != 0)
+			return (1);
 	}
 	if (stack->bench)
 		display_bench(stack);

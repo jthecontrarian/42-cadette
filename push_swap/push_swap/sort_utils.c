@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:29:25 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:38:46 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 13:59:40 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,23 @@ int	ft_lst_max(t_list *lst)
 		lst = lst->next;
 	}
 	return (max);
+}
+
+/*
+Returns the minimum of a linked list where its content are int.
+*/
+int	ft_lst_min(t_list *lst)
+{
+	int	min;
+
+	min = *((int *)lst->content);
+	while (lst != NULL)
+	{
+		if (*((int *)lst->content) < min)
+			min = *((int *)lst->content);
+		lst = lst->next;
+	}
+	return (min);
 }
 
 /*

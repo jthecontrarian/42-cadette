@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:36:04 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/16 18:38:34 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/17 16:32:52 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,10 @@ t_stack	*adaptive_sort(t_stack *stack)
 	if (stack->disorder < 2000)
 		minmax_sort(stack);
 	else if (stack->disorder >= 2000 && stack->disorder < 5000)
-		chunk_sort(stack);
+	{
+		if (!chunk_sort(stack))
+			return (0);
+	}
 	else if (stack->disorder >= 5000)
 		radix_sort(stack);
 	return (stack);

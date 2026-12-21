@@ -6,34 +6,17 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:31:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:51:41 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 14:38:27 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-	// zero initialize the index column
-	// set the index
-*/
-static void	index_stack_a(t_stack *stack)
+void	assign_index(t_stack *stack)
 {
-	t_list		*new;
-	t_int_index	*new_content;
 	t_list		*ptr;
 	t_list		*ptr2;
 
-	new = NULL;
-	ptr = stack->a;
-	while (ptr != NULL)
-	{
-		new_content = ft_calloc(1, sizeof(t_int_index));
-		new_content->number = *(int *)(ptr->content);
-		ft_lstadd_back(&new, ft_lstnew(new_content));
-		ptr = ptr->next;
-	}
-	ft_lstclear(&stack->a, free);
-	stack->a = new;
 	ptr = stack->a;
 	while (ptr != NULL)
 	{
@@ -52,25 +35,43 @@ static void	index_stack_a(t_stack *stack)
 }
 
 /*
-Returns the floored square root of nb. Returns 0 only when nb is 0.
-*/
-static size_t	ft_sqrt(size_t nb)
-{
-	size_t	left;
-	size_t	mid;
-	size_t	right;
+	step 1: zero initialize the index column
+	step 2: set the index
 
-	left = 1;
-	right = nb;
-	while (left <= right)
+	number	3	4	2	1
+	index	0	0	0	0
+			^
+			ptr
+
+			^
+			ptr2
+*/
+
+t_stack	*index_stack_a(t_stack *stack)
+{
+	t_int_index	*new_content;
+	t_list		*new;
+	t_list		*ptr;
+	t_list		*new_node;
+
+	new = NULL;
+	ptr = stack->a;
+	while (ptr != NULL)
 	{
-		mid = left + (right - left) / 2;
-		if (mid <= nb / mid)
-			left = mid + 1;
-		else
-			right = mid - 1;
+		new_content = ft_calloc(1, sizeof(t_int_index));
+		if (!new_content)
+			return (ft_lstclear(&new, free), (t_stack *)0);
+		new_content->number = *(int *)(ptr->content);
+		new_node = ft_lstnew(new_content);
+		if (!new_node)
+			return (ft_lstclear(&new, free), free(new_content), (t_stack *)0);
+		ft_lstadd_back(&new, new_node);
+		ptr = ptr->next;
 	}
-	return (right);
+	ft_lstclear(&stack->a, free);
+	stack->a = new;
+	assign_index(stack);
+	return (stack);
 }
 
 /*
@@ -86,17 +87,13 @@ static size_t	ft_sqrt(size_t nb)
 		stack a (push biggest elements first)
 	step 6: repeat step 5 for consecutive chunk till stack b is empty
 */
-void	chunk_sort(t_stack *stack)
+void	push_to_b(t_stack *stack, size_t chunk_size)
 {
-	size_t	chunk_size;
-	size_t	high;
 	size_t	pushed;
-	int		max;
+	size_t	high;
 
-	index_stack_a(stack);
-	chunk_size = ft_sqrt(stack->size);
-	high = chunk_size;
 	pushed = 0;
+	high = chunk_size;
 	while (stack->a != NULL)
 	{
 		if (((t_int_index *)(stack->a->content))->index < high)
@@ -111,20 +108,34 @@ void	chunk_sort(t_stack *stack)
 			}
 		}
 		else
-			ra(stack);
+			ra(stack, 0);
 	}
+}
+
+t_stack	*chunk_sort(t_stack *stack)
+{
+	size_t	chunk_size;
+	int		max;
+
+	if (stack->size <= 5)
+		return (mini_sort(stack), stack);
+	if (!index_stack_a(stack))
+		return (0);
+	chunk_size = ft_sqrt(stack->size);
+	push_to_b(stack, chunk_size);
 	while (stack->b != NULL)
 	{
 		max = ft_lst_max(stack->b);
 		while (*((int *)stack->b->content) != max)
 		{
 			if (ft_lst_istophalf(stack->b, max))
-				rb(stack);
+				rb(stack, 0);
 			else
-				rrb(stack);
+				rrb(stack, 0);
 		}
 		pa(stack);
 	}
+	return (stack);
 }
 
 /*

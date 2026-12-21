@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:04:10 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/16 18:38:02 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:50:21 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,18 @@
 
 static void	display_disorder(t_stack *stack)
 {
-	ft_fdprintf(2, "[bench] disorder:  %u.", stack->disorder / 100);
+	ft_fdprintf(2, "[bench] disorder:  %u.", (stack->disorder / 100));
 	if ((stack->disorder % 100) < 10)
 	{
 		ft_fdprintf(2, "0");
 		if (stack->disorder % 100 == 0)
 			ft_fdprintf(2, "0");
 		else
-			ft_fdprintf(2, "%u", stack->disorder % 100);
+			ft_fdprintf(2, "%u", (stack->disorder % 100));
 	}
 	else
 		ft_fdprintf(2, "%u", stack->disorder % 100);
-	ft_fdprintf(2, "\n");
+	ft_fdprintf(2, "%%\n");
 }
 
 static void	display_strategy(t_stack *stack)

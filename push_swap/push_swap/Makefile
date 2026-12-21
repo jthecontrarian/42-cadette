@@ -6,7 +6,7 @@
 #    By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/12 22:03:55 by jelau             #+#    #+#              #
-#    Updated: 2026/12/16 18:40:28 by jelau            ###   ########.fr        #
+#    Updated: 2026/12/18 14:04:00 by jelau            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ LIBFT	= libft/libft.a
 PRINTF	= ft_printf/libftprintf.a
 
 SRCS	= main.c \
+		sort_mini.c \
 		sort_chunk.c \
 		sort_minmax.c \
 		sort_radix.c \
@@ -29,7 +30,9 @@ SRCS	= main.c \
 		operations_sp.c \
 		bench.c \
 		parse_number.c \
-		parse_flag.c
+		parse_flag.c \
+		disorder.c \
+		helpers.c
 OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
@@ -58,6 +61,6 @@ fclean: clean
 
 re: fclean all
 
-FORCE:
+FORCE: 
 
 .PHONY: all clean fclean re FORCE

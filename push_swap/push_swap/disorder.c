@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 18:09:04 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:37:43 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/17 16:20:42 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,25 +28,24 @@
 	= 4 + 3 + 2 + 1
 	= 10 pairs
 
-	total_pairs	= [(size) * (size + 1)] / 2;
-	mistakes has the potential to be same as total_pairs
-		\	worst case scenario
-	
-	total_pairs & mistakes largest possible
-		 =	[(2^32 - 1) * (2^32 - 1 + 1)] / 2
-		 =	9.22... * 10^18
+	total_pairs largest possible
+	= [N(N-1)] / 2
+	=	9.22... * 10^18
 	unsigned long long can store this much
 
 	Diving total_pairs and mistakes in half to prevent the number
 	from becoming too large.
 
-	Why * 10000, cause we need 4 digits at least
+	Why * 10000, cause we need 5 digits at least,
+	3 for 100, 2 for .00
+
 	(1 * 10000) / 2 = 5000 = 50.00%
 */
+
 static void	calculate_mistakes_pairs(
 		t_stack	*stack,
-		size_t *mistakes,
-		size_t *total_pairs)
+		unsigned long long *mistakes,
+		unsigned long long *total_pairs)
 {
 	t_list	*i;
 	t_list	*j;
@@ -69,15 +68,15 @@ static void	calculate_mistakes_pairs(
 
 void	assign_disorder(t_stack *stack)
 {
-	size_t	mistakes;
-	size_t	total_pairs;
+	unsigned long long	mistakes;
+	unsigned long long	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
 	calculate_mistakes_pairs(stack, &mistakes, &total_pairs);
 	if (total_pairs == 0)
 		return ;
-	while (mistakes > (SIZE_MAX / 10000))
+	while (mistakes > ((unsigned long long)UINT_MAX / 10000))
 	{
 		mistakes /= 10;
 		total_pairs /= 10;
