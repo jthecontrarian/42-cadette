@@ -17,7 +17,6 @@ class Plant:
             self._calls_grow = 0
             self._calls_age = 0
             self._calls_show = 0
-            self._calls_shade = 0
             
         def show(self):
             print(f"Stats: {self._calls_grow} grow, { self._calls_age} age, {self._calls_show} show")
@@ -95,7 +94,7 @@ class Seed(Flower):
         if self._is_bloom:
             print(f" Seeds: {self._seed}")
         else:
-            print("Seeds: 0")
+            print(" Seeds: 0")
         
     
     def grow(self) -> None:
@@ -111,14 +110,25 @@ class Tree(Plant):
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
         self._has_shade = False
-    
+
+    class _Stats:
+        def __init__(self) -> None:
+            self._calls_grow = 0
+            self._calls_age = 0
+            self._calls_show = 0
+            self._calls_shade = 0
+            
+        def show(self):
+            print(f"Stats: {self._calls_grow} grow, { self._calls_age} age, {self._calls_show} show")
+            print(f" {self._calls_shade} shade")
+
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
 
-    def stats(self) -> None:
-        self._stats.show()
-        print(f" {self._stats._calls_shade} shade")
+    # def stats(self) -> None:
+    #     self._stats.show()
+    #     print(f" {self._stats._calls_shade} shade")
     
     def produce_shade(self) -> None:
         print(f"Tree {self._name} now produces a shade of {self._height} long and {self._trunk_diameter} wide.")
