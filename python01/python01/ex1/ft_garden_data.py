@@ -3,9 +3,10 @@ class Plant:
         self._name = name.capitalize()
         self._height = height
         self._age = age
-        
+
     def show(self) -> None:
         print(f"{self._name}: {self._height}cm, {self._age} days old")
+
 
 if __name__ == "__main__":
     rose = Plant("rose", 25, 30)
@@ -15,5 +16,3 @@ if __name__ == "__main__":
     rose.show()
     sunflower.show()
     cactus.show()
-    
-        
