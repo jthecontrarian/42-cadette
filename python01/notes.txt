@@ -1,1 +1,0 @@
-refactor .capitalize() to the init

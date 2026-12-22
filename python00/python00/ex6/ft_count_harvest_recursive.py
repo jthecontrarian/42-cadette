@@ -1,7 +1,7 @@
 def helper(day: int) -> None:
-    if day != 1:
+    if day > 0:
         helper(day - 1)
-    print(f"Day {day}")
+        print(f"Day {day}")
 
 
 def ft_count_harvest_recursive() -> None:
