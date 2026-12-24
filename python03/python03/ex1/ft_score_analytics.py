@@ -6,10 +6,11 @@ if __name__ == "__main__":
     for i in sys.argv[1:]:
         try:
             scores = scores + [int(i)]
-        except ValueError as e:
+        except ValueError:
             print(f"Invalid parameter: '{i}'")
     if not scores:
-        print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
+        print("No scores provided. Usage: "
+              "python3 ft_score_analytics.py <score1> <score2> ...")
     else:
         print(f"Scores processed: {len(scores)}")
         print(f"Total players: {len(scores)}")
