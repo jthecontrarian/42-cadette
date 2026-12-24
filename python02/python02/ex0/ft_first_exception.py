@@ -14,4 +14,4 @@ def test_temperature() -> None:
 if __name__ == "__main__":
     print("=== Garden Temperature ===\n")
     test_temperature()
-    print("\nAll tests completed - program didn't crash!")
+    print("All tests completed - program didn't crash!")
