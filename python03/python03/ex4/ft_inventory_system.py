@@ -25,6 +25,8 @@ def print_stats(inv: dict[str, int]) -> None:
     print(f"Item list: {keys}")
     sum_values = sum(values)
     print(f"Total quantity of the {len(keys)} items: {sum(values)}")
+    if inv == {}:
+        return
     for i in inv:
         print(f"Item {i} represents {round(inv[i] / sum_values * 100, 1)}%")
 
