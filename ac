@@ -1,0 +1,37 @@
+[1mdiff --git a/python03/python03/ex4/ft_inventory_system.py b/python03/python03/ex4/ft_inventory_system.py[m
+[1mindex dc13842..6387f6d 100644[m
+[1m--- a/python03/python03/ex4/ft_inventory_system.py[m
+[1m+++ b/python03/python03/ex4/ft_inventory_system.py[m
+[36m@@ -25,6 +25,8 @@[m [mdef print_stats(inv: dict[str, int]) -> None:[m
+     print(f"Item list: {keys}")[m
+     sum_values = sum(values)[m
+     print(f"Total quantity of the {len(keys)} items: {sum(values)}")[m
+[32m+[m[32m    if inv == {}:[m
+[32m+[m[32m        return[m
+     for i in inv:[m
+         print(f"Item {i} represents {round(inv[i] / sum_values * 100, 1)}%")[m
+ [m
+[1mdiff --git a/python03/python03/ex5/ft_data_stream.py b/python03/python03/ex5/ft_data_stream.py[m
+[1mindex 923f7b1..000c8d6 100644[m
+[1m--- a/python03/python03/ex5/ft_data_stream.py[m
+[1m+++ b/python03/python03/ex5/ft_data_stream.py[m
+[36m@@ -6,7 +6,7 @@[m [mdef gen_event() -> typing.Generator[tuple[str, str]]:[m
+     names = ["alice", "bob", "charlie", "dylan"][m
+     actions = ["run", "eat", "sleep", "grab",[m
+                "move", "climb", "swim", "release"][m
+[31m-    for _ in range(1000):[m
+[32m+[m[32m    while True:[m
+         yield (random.choice(names), random.choice(actions))[m
+ [m
+ [m
+[36m@@ -27,9 +27,8 @@[m [mif __name__ == "__main__":[m
+         print(f"Event {i}: Player {current[0]} did action {current[1]}")[m
+ [m
+     event_list: list[tuple[str, str]] = [][m
+[31m-    generator2 = gen_event()[m
+     for _ in range(10):[m
+[31m-        event_list = event_list + [next(generator2)][m
+[32m+[m[32m        event_list = event_list + [next(generator)][m
+     print(f"Built list of 10 events: {event_list}")[m
+ [m
+     for event in consume_event(event_list):[m
