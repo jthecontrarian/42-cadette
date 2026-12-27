@@ -1,12 +1,12 @@
-import elements
-from . import elements as elements2
+from elements import create_fire, create_water
+from .elements import create_air, create_earth
 
 
 def healing_potion() -> str:
     return ("Healing potion brewed with "
-            f"'{elements2.create_earth()}' and '{elements2.create_air()}'")
+            f"'{create_earth()}' and '{create_air()}'")
 
 
 def strength_potion() -> str:
     return ("Strength potion brewed with "
-            f"'{elements.create_fire()}' and '{elements.create_water()}'")
+            f"'{create_fire()}' and '{create_water()}'")

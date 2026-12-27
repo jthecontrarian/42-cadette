@@ -2,6 +2,18 @@ import os
 import dotenv
 
 
+def gitignore_has_env() -> bool:
+    folder = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(folder, ".gitignore")
+    if not os.path.isfile(path):
+        return False
+    with open(path) as f:
+        for line in f:
+            if line.rstrip() == ".env":
+                return True
+    return False
+
+
 if __name__ == "__main__":
     print("\nORACLE STATUS: Consulting the configuration...\n")
     if not os.path.isfile(".env"):
@@ -38,7 +50,10 @@ if __name__ == "__main__":
 
             print("\nConfiguration security check:")
             print("[OK] No hardcoded secrets detected")
-            print("[OK] .env file properly ignored by git")
+            if gitignore_has_env():
+                print("[OK] .env file properly ignored by git")
+            else:
+                print("[WARNING]: .env file is not in .gitignore")
             print("[OK] Production overrides available)")
         except (PermissionError) as e:
             print(f"Error reading '.env': {e}")
