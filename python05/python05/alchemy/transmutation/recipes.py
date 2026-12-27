@@ -1,7 +1,9 @@
-import elements # Absolute, from the folder the script is running
-from ..elements import create_air # Relative, from where this file is at
-from ..potions import strength_potion # Relative, from where this file is at
+import elements  # Absolute, from the folder the script is running
+from ..elements import create_air  # Relative, from where this file is at
+from ..potions import strength_potion  # Relative, from where this file is at
 
 
 def lead_to_gold() -> str:
-    return f"Recipe transmuting Lead to Gold: brew '{create_air()}' and {strength_potion()} mixed with '{elements.create_fire()}'"
+    return ("Recipe transmuting Lead to Gold: "
+            f"brew '{create_air()}' and {strength_potion()} "
+            f"mixed with '{elements.create_fire()}'")

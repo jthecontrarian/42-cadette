@@ -6,8 +6,7 @@ import site
 if __name__ == "__main__":
     if sys.prefix == sys.base_prefix:
         print("\nLABORATORY STATUS: You are working in the open")
-        final = os.path.dirname(sys.executable)
-        # final = os.path.join(os.path.dirname(sys.executable), "python")
+        final = os.path.join(os.path.dirname(sys.executable), "python")
         print(f"\nCurrent Python: {final}")
         print("Virtual Environment: None detected")
         print("\nWARNING: You are in the global environment!")

@@ -1,6 +1,8 @@
+from . import light_spellbook
+
+
 def validate_ingredients(ingredients: str) -> str:
-    from .light_spellbook import light_spell_allowed_ingredients
-    list_valid_words: list[str] = light_spell_allowed_ingredients()
+    list_valid_words = light_spellbook.light_spell_allowed_ingredients()
 
     # Make it into a string of chars keeping only lowercase alphabetical
     #
@@ -22,7 +24,7 @@ def validate_ingredients(ingredients: str) -> str:
         if i in list_valid_words:
             valid = True
 
-    # return result    
+    # return result
     if valid:
         return f"{ingredients} - VALID"
     else:

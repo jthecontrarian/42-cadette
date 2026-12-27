@@ -26,4 +26,5 @@ if __name__ == "__main__":
     if all_installed:
         print("All reagents present and accounted for.")
     else:
-        print("Some reagents are missing. Install them with a command above. If Poetry is not installed, run `pip install poetry`.")
+        print("Some reagents are missing. Install them with a command above. "
+              "If Poetry is not installed, run `pip install poetry`.")
