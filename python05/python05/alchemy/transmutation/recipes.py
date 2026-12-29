@@ -1,6 +1,6 @@
-from elements import create_fire  # Absolute, from the folder the script is running
-from ..elements import create_air  # Relative, from where this file is at
-from ..potions import strength_potion  # Relative, from where this file is at
+from elements import create_fire  # Absolute
+from ..elements import create_air  # Relative
+from ..potions import strength_potion  # Relative
 
 
 def lead_to_gold() -> str:

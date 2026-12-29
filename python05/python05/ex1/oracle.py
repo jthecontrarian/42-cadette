@@ -3,8 +3,8 @@ import dotenv
 
 
 def gitignore_has_env() -> bool:
-    folder = os.path.dirname(os.path.abspath(__file__))
-    path = os.path.join(folder, ".gitignore")
+    directory = os.path.dirname(os.path.realpath(__file__))
+    path = os.path.join(directory, ".gitignore")
     if not os.path.isfile(path):
         return False
     with open(path) as f:
@@ -16,15 +16,21 @@ def gitignore_has_env() -> bool:
 
 if __name__ == "__main__":
     print("\nORACLE STATUS: Consulting the configuration...\n")
-    if not os.path.isfile(".env"):
+    directory = os.path.dirname(os.path.realpath(__file__))
+    path = os.path.join(directory, ".env")
+    if not os.path.isfile(path):
         print("[WARNING] Missing `.env` file.")
     else:
         try:
-            dotenv.load_dotenv(".env")
+            dotenv.load_dotenv(path)
             print("Configuration loaded:")
 
             if env_var := os.environ.get("MATRIX_MODE"):
-                print(f"Mode: {env_var}")
+                if env_var in ["production", "development"]:
+                    print(f"Mode: {env_var}")
+                else:
+                    print("Mode: [Warning] can only be "
+                          "\"production\" or \"development\"")
             else:
                 print("Mode: [Warning] Missing configuration value in `.env`")
 
