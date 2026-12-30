@@ -62,8 +62,10 @@ class LogProcessor(DataProcessor):
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise Exception("Improper log data")
-        self._data.extend(f"{i['log_level']}: {i['log_message']}" 
-                          for i in (data if isinstance(data, list) else [data]))
+        self._data.extend(f"{i['log_level']}: {i['log_message']}"
+                          for i in
+                          (data if isinstance(data, list) else [data]))
+
 
 if __name__ == "__main__":
     print("=== Code Nexus - Data Processor ===")
@@ -74,7 +76,7 @@ if __name__ == "__main__":
     print(f" Trying to validate input 'Hello': {num_p.validate("Hello")}")
     print(" Test invalid ingestion of string 'foo' without prior validation:")
     try:
-        print(f" Got exception: {num_p.ingest("foo")}")
+        num_p.ingest("foo")
     except Exception as e:
         print(f" Got exception: {e}")
     print(" Processing data: [1, 2, 3, 4, 5]")
@@ -90,7 +92,7 @@ if __name__ == "__main__":
     print(" Processing data: ['Hello', 'Nexus', 'World']")
     text_p.ingest(['Hello', 'Nexus', 'World'])
     print(" Extracting 1 value...")
-    print(f" Text value 0: {text_p.output()[1]}")   
+    print(f" Text value 0: {text_p.output()[1]}")
 
     print("\nTesting Log Processor...")
     log_p = LogProcessor()
@@ -99,19 +101,9 @@ if __name__ == "__main__":
           "'Connection to server'}, {'log_level': 'ERROR', "
           "'log_message': 'Unauthorized access!!'}]")
     log_p.ingest([{'log_level': 'NOTICE',
-                      'log_message': 'Connection to server'},
-                     {'log_level': 'ERROR',
-                      'log_message': 'Unauthorized access!!'}])
+                   'log_message': 'Connection to server'},
+                  {'log_level': 'ERROR',
+                   'log_message': 'Unauthorized access!!'}])
     print(" Extracting 2 values...")
     print(f" Log entry 0: {log_p.output()[1]}")
     print(f" Log entry 1: {log_p.output()[1]}")
-
-    
-    
-    
-
-
-
-
-
-
