@@ -3,17 +3,6 @@ from datetime import datetime
 
 
 class SpaceStation(BaseModel):
-    """
-    Variables:
-        station_id: String, 3-10 characters
-        name: String, 1-50 characters
-        crew_size: Integer, 1-20 people
-        power_level: Float, 0.0-100.0 percent
-        oxygen_level: Float, 0.0-100.0 percent
-        last_maintenance: DateTime field
-        is_operational: Boolean, defaults to True
-        notes: Optional string, max 200 characters
-    """
     station_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=1, max_length=50)
     crew_size: int = Field(ge=1, le=20)
