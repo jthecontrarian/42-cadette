@@ -3,26 +3,29 @@ from ex4 import BattleStrategy, NormalStrategy, AggressiveStrategy
 
 
 def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
-    print(" [ (Flameling+Normal), (Shiftling+Aggressive) ]")
-    print(f"{opponents[0][0]}")
-    # for i in opponents:
-    #     factory = i[0]
-    #     battle_strat = i[1]
-        
-
-#     print("*** Tournament ***")
-#     print("2 opponents involved\n")
-#     print("* Battle *")
-#     flame_factory = FlameFactory()
-#     flameling = flame_factory.create_base()
-#     transform_creature_factory = TransformCreatureFactory()
-#     shiftling = transform_creature_factory.create_base()
-#     flameling.describe()
-#     print(" vs.")
-#     shiftling.describe()
-#     print(" now fight!")
-#     normalstrategy.act(flameling)
-#     aggressivestrategy.act(shiftling)
+    for i in range(len(opponents)):
+        for j in range(i + 1, len(opponents)):
+            try:
+                factory1, strategy1 = opponents[i]
+                factory2, strategy2 = opponents[j]
+                creature1 = factory1.create_base()
+                creature2 = factory2.create_base()
+                strategy_name_1 = type(strategy1).__name__.replace("Strategy", "")
+                strategy_name_2 = type(strategy2).__name__.replace("Strategy", "")
+                print(f" [ ({creature1._name}+{strategy_name_1}), "
+                    f"({creature2._name}+{strategy_name_2}) ]")
+                print("*** Tournament ***")
+                print("2 opponents involved\n")
+                print("* Battle *")
+                creature1.describe()
+                print(" vs.")
+                creature2.describe()
+                print(" now fight!")
+                strategy1.act(creature1)
+                strategy2.act(creature2)
+                print()
+            except Exception as e:
+                print(f"Battle error, aborting tournament: {e}")
 
 if __name__ == "__main__":
 
@@ -34,63 +37,7 @@ if __name__ == "__main__":
     print("Tournament 0 (basic)")
     battle([(flame_factory, normalstrategy),
             (transform_creature_factory, aggressivestrategy)])
-
-    # print("Tournament 1 (error)")
-    # battle([(transform_creature_factory, aggressivestrategy),
-    #         (transform_creature_factory, aggressivestrategy)])
-
-
-#     print("Tournament 0 (basic)")
-#     print(" [ (Flameling+Normal), (Shiftling+Aggressive) ]")
-#     print("*** Tournament ***")
-#     print("2 opponents involved\n")
-#     print("* Battle *")
-#     flame_factory = FlameFactory()
-#     flameling = flame_factory.create_base()
-#     transform_creature_factory = TransformCreatureFactory()
-#     shiftling = transform_creature_factory.create_base()
-#     flameling.describe()
-#     print(" vs.")
-#     shiftling.describe()
-#     print(" now fight!")
-#     normalstrategy.act(flameling)
-#     aggressivestrategy.act(shiftling)
-
-#     print("\nTournament 1 (error)")    
-#     print(" [ (Shiftling+Aggressive), (Flameling+Aggressive) ]")
-#     print("*** Tournament ***")
-#     print("2 opponents involved\n")
-#     print("* Battle *")
     
-    
-    
-    
-"""
-$> python3 tournament.py
-Tournament 0 (basic)
-[ (Flameling+Normal), (Shiftling+Aggressive) ]
-*** Tournament ***
-2 opponents involved
-* Battle *
-Flameling is a Fire type Creature
-vs.
-Shiftling is a Normal type Creature
-now fight!
-Flameling uses Ember!
-Shiftling shifts into a sharper form!
-Shiftling performs a boosted strike!
-Shiftling returns to normal.
-Tournament 1 (error)
-[ (Shiftling+Aggressive), (Flameling+Aggressive) ]
-*** Tournament ***
-2 opponents involved
-* Battle *
-Shiftling is a Normal type Creature
-vs.
-Flameling is a Fire type Creature
-now fight!
-Shiftling shifts into a sharper form!
-Shiftling performs a boosted strike!
-Shiftling returns to normal.
-Battle error, aborting tournament: Invalid Creature 'Flameling' for this aggressive strategy
-"""
+    print("Tournament 1 (error)")
+    battle([(transform_creature_factory, aggressivestrategy),
+            (flame_factory, aggressivestrategy)])

@@ -30,7 +30,7 @@ class AggressiveStrategy(BattleStrategy):
     
     def act(self, entity: Creature) -> None:
         if not self.is_valid(entity):
-            raise Exception(f"Invalid Creature '{type(entity).__name__}'"
+            raise Exception(f"Invalid Creature '{type(entity).__name__}' "
                             "for aggressive strategy")
         else:
             entity.transform()
